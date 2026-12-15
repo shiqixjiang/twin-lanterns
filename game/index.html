@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+ <header>
+  <div class="brand"><span class="lamp">🏮</span><div><h1>Twin Lanterns</h1><p>Spot the difference</p></div></div>
+  <div class="hud" id="hud" hidden>
+   <div class="pill" id="sceneName"></div>
+   <div class="pill" title="Time">⏱ <b id="time">0:00</b></div>
+   <div class="pill" title="Score">⭐ <b id="score">0</b></div>
+   <div class="pill" id="hearts" title="Mistakes left"></div>
+   <button id="hintBtn" class="btn small">💡 Hint <b id="hints">3</b></button>
+   <button id="soundBtn" class="btn small" aria-label="Toggle sound">♪</button>
+   <button id="pauseBtn" class="btn small">❚❚</button>
+   <button id="menuBtn" class="btn small">☰ Scenes</button>
+  </div>
+ </header>
+
+ <section id="menu">
+  <div class="hero">
+   <h2>Two pictures. Seven secrets.</h2>
+   <p>Each pair of scenes hides <b>7 differences</b>. Tap either picture where they disagree.
+   Find them fast for bonus stars — wrong taps cost a heart. Hints pulse where a secret hides.</p>
+   <div class="heroStats" id="heroStats"></div>
+  </div>
+  <div id="cards" class="cards"></div>
+  <p class="foot">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> pick a scene · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>M</kbd> mute · Progress saves in your browser.</p>
+ </section>
+
+ <section id="play" hidden>
+  <div class="progressRow">
+   <div id="dots" aria-label="Differences found"></div>
+   <div id="msg" role="status">Find 7 differences — tap either picture.</div>
+   <div id="combo"></div>
+  </div>
+  <div class="boards">
+   <figure><canvas id="cv0" width="560" height="420" aria-label="First picture"></canvas><figcaption>Picture A</figcaption></figure>
+   <div class="vs">≠</div>
+   <figure><canvas id="cv1" width="560" height="420" aria-label="Second picture"></canvas><figcaption>Picture B</figcaption></figure>
+  </div>
+  <div class="under">
+   <button id="restartBtn" class="btn">↻ Restart scene</button>
+   <span class="tip">Tip: scan in a grid — sky, middle, ground — then compare colours.</span>
+  </div>
+ </section>
+
+ <div id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body></html>
